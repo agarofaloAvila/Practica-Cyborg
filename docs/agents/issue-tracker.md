@@ -48,3 +48,34 @@ Used by `/wayfinder`. The **map** is a single issue with **child** issues as tic
 - **Frontier query**: list the map's open children (`gh issue list --state open`, scoped to the map's sub-issues / task list), drop any with an open blocker (see **Count open blockers**, or an open issue in the `Blocked by` line) or an assignee; first in map order wins.
 - **Claim**: `gh issue edit <n> --add-assignee @me`, the session's first write.
 - **Resolve**: `gh issue comment <n> --body "<answer>"`, then `gh issue close <n>`, then append a context pointer (gist + link) to the map's Decisions-so-far.
+
+## Épicas, spec y ticket (capa Avila Tek, sin roles)
+
+Ver `flujo.md` para el recorrido completo.
+
+### La épica es un milestone
+
+- Se crea **al cartografiar**, antes del primer ticket: `gh api repos/{owner}/{repo}/milestones -f title="<épica>"`.
+- Cada issue lleva el milestone de su épica: `gh issue create --milestone "<épica>" ...`.
+  GitHub admite un solo milestone por issue, así que "una épica por ticket" se cumple solo.
+- **Sin milestone = transversal**: decisiones que atraviesan todas las épicas. Se listan con `--no-milestone`.
+- **Una épica cierra cuando su milestone no tiene issues abiertos.**
+
+### Dos capas de entrega
+
+| Capa       | Etiqueta | Nace de                   | Cierra cuando                 |
+| ---------- | -------- | ------------------------- | ----------------------------- |
+| **Spec**   | `spec`   | `/to-spec`                | todas sus épicas cierran      |
+| **Ticket** | `ticket` | `/to-tickets` sobre el spec | el trabajo llega a `main`   |
+
+- Al publicar un spec, agrégale la etiqueta `spec` además de la de triage.
+- Al publicar tickets, agrégales la etiqueta `ticket` y el milestone de su épica, y hazlos sub-issues del spec.
+- El cuerpo de cada ticket abre con `Spec: #<n>`. Sin esa línea el ticket no tiene contrato del que colgarse.
+- Los criterios de aceptación viven en el **ticket**.
+- Las historias de usuario viven en el **spec**, y se copian al registro `docs/historias-de-usuario.md`.
+
+### Este repo
+
+- Repo: `agarofaloAvila/Practica-Cyborg`.
+- El mapa activo se encuentra por etiqueta, nunca por número anotado aquí:
+  `gh issue list --label wayfinder:map --state open`.
